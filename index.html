@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kian Khoubehi — Aerospace engineering student, coding & AI</title>
+<meta name="description" content="Kian Khoubehi — Aerospace engineering student in London building projects across AI, data science, and embedded systems." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #f5f1e8;
+    --paper-2: #efe9dc;
+    --ink: #23201a;
+    --muted: #736c5e;
+    --faint: #d8d0be;
+    --accent: #a2432a;
+    --display: 'Fraunces', Georgia, serif;
+    --body: 'Newsreader', Georgia, serif;
+    --mono: 'Space Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 19px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: #e4c9be; }
+  a { color: var(--accent); text-decoration: none; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 32px; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Masthead */
+  .masthead { border-bottom: 1px solid var(--faint); }
+  .mast-row { display: flex; align-items: baseline; justify-content: space-between; padding: 22px 0; gap: 20px; }
+  .mast-name { font-family: var(--display); font-size: 20px; font-weight: 500; color: var(--ink); }
+  .mast-nav { display: flex; gap: 22px; }
+  .mast-nav a { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .mast-nav a:hover { color: var(--accent); }
+
+  /* Hero */
+  .hero { padding: 76px 0 20px; }
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(46px, 9vw, 82px);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    margin: 18px 0 0;
+    font-optical-sizing: auto;
+  }
+  .hero .lede {
+    font-size: 23px;
+    line-height: 1.5;
+    max-width: 30ch;
+    margin: 26px 0 0;
+    color: var(--ink);
+  }
+  .hero .lede em { font-style: italic; }
+  blockquote {
+    font-style: italic;
+    color: var(--muted);
+    border-left: 2px solid var(--accent);
+    padding-left: 20px;
+    margin: 40px 0 0;
+    max-width: 46ch;
+    font-size: 18px;
+  }
+  blockquote cite { display: block; font-style: normal; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 10px; color: var(--muted); }
+
+  /* Section scaffolding */
+  section.block { padding: 64px 0; }
+  section.block + section.block { padding-top: 0; }
+  .rule { border: none; border-top: 1px solid var(--faint); margin: 0; }
+  .label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 34px; }
+
+  /* About with drop cap */
+  .about p { font-size: 21px; line-height: 1.7; }
+  .about p::first-letter {
+    font-family: var(--display); font-weight: 500;
+    float: left; font-size: 76px; line-height: 0.72;
+    padding: 8px 12px 0 0; color: var(--accent);
+  }
+  .about strong { font-weight: 500; }
+
+  /* Work — numbered index */
+  ol.index { list-style: none; }
+  .entry { display: grid; grid-template-columns: 62px 1fr; gap: 8px 20px; padding: 30px 0; border-top: 1px solid var(--faint); }
+  .entry:last-child { border-bottom: 1px solid var(--faint); }
+  .entry .no { font-family: var(--mono); font-size: 15px; color: var(--accent); padding-top: 10px; }
+  .entry .head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .entry h3 { font-family: var(--display); font-weight: 500; font-size: 27px; line-height: 1.15; }
+  .entry h3 a { color: var(--ink); transition: color .15s; }
+  .entry h3 a:hover { color: var(--accent); }
+  .entry .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; padding-top: 6px; }
+  .entry p { color: #45403a; font-size: 18px; line-height: 1.6; margin: 10px 0 12px; max-width: 60ch; }
+  .entry .tech { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+  .entry .go { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.04em; }
+  .entry .go a { border-bottom: 1px solid transparent; }
+  .entry .go a:hover { border-bottom-color: var(--accent); }
+
+  /* Skills */
+  .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px 40px; }
+  .skills-grid h4 { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin-bottom: 8px; }
+  .skills-grid p { font-size: 18px; line-height: 1.6; }
+  .skills-grid .learn { color: var(--muted); font-style: italic; }
+  @media (max-width: 560px) { .skills-grid { grid-template-columns: 1fr; } }
+
+  /* Colophon */
+  .colophon { border-top: 1px solid var(--faint); padding: 40px 0 60px; }
+  .colophon p { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--muted); line-height: 1.9; }
+  .colophon a { color: var(--muted); border-bottom: 1px solid var(--faint); }
+  .colophon a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="mast-row">
+      <a href="#top" class="mast-name">Kian Khoubehi</a>
+      <nav class="mast-nav">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/KHOUB-ENG">GitHub</a>
+        <a href="https://www.linkedin.com/in/kian-khoubehi">LinkedIn</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <section class="hero">
+      <p class="eyebrow">Aerospace engineering student · London</p>
+      <h1>Building things that fly, and things that think.</h1>
+      <p class="lede">I work at the seam between <em>aerospace, hardware, and software</em> — from autonomous agents to embedded control.</p>
+      <blockquote>
+        Once you have tasted flight, you will forever walk the earth with your eyes turned skyward.
+        <cite>Leonardo da Vinci</cite>
+      </blockquote>
+    </section>
+
+  </div>
+
+  <hr class="rule" />
+
+  <div class="wrap">
+    <section class="block about" id="about">
+      <p>I'm an <strong>Aerospace Engineering student</strong> in London with a growing focus on coding and AI. What I enjoy most is the point where software meets the physical world — LLM agents, embedded systems, and IoT. My recent work spans <strong>agentic AI, retrieval-augmented generation, computational chemistry, and Arduino robotics</strong>. I'm currently learning JavaScript.</p>
+    </section>
+  </div>
+
+  <hr class="rule" />
+
+  <div class="wrap">
+    <section class="block" id="work">
+      <h2 class="label">Selected work</h2>
+      <ol class="index">
+
+        <li class="entry">
+          <div class="no">01</div>
+          <div>
+            <div class="head">
+              <h3><a href="https://github.com/KHOUB-ENG/web-agent">Autonomous Web Agent</a></h3>
+              <span class="kicker">AI · Agents</span>
+            </div>
+            <p>An autonomous agent built on Gemini function-calling: give it a task and it decides which tools to use — web search, page-reading, code-writing, vision — runs them in a loop, and answers. Runs as a CLI or a FastAPI service with per-session memory.</p>
+            <span class="tech">Python · Gemini · FastAPI · async · pytest</span>
+            &nbsp;&nbsp;<span class="go"><a href="https://github.com/KHOUB-ENG/web-agent">Repository ↗</a></span>
+          </div>
+        </li>
+
+        <li class="entry">
+          <div class="no">02</div>
+          <div>
+            <div class="head">
+              <h3><a href="https://github.com/KHOUB-ENG/pov-cocktail-video-generator">POV Cocktail Video Generator</a></h3>
+              <span class="kicker">AI · Pipeline</span>
+            </div>
+            <p>A multi-agent LLM orchestration pipeline that turns a one-line brief into a full short-form-video production package, via eight sequential Gemini agents behind a Flask dashboard — with retry, live progress, and resumable state.</p>
+            <span class="tech">Python · Flask · Gemini · SQLite</span>
+            &nbsp;&nbsp;<span class="go"><a href="https://github.com/KHOUB-ENG/pov-cocktail-video-generator">Repository ↗</a></span>
+          </div>
+        </li>
+
+        <li class="entry">
+          <div class="no">03</div>
+          <div>
+            <div class="head">
+              <h3><a href="https://github.com/KHOUB-ENG/doc-intel-cli">Document Intelligence Engine</a></h3>
+              <span class="kicker">AI · RAG</span>
+            </div>
+            <p>A from-scratch semantic search and RAG tool — ask questions of a PDF and get answers grounded in the text. I implemented the vector search (embeddings and cosine similarity) by hand with NumPy to understand how it really works.</p>
+            <span class="tech">Python · Embeddings · NumPy · RAG</span>
+            &nbsp;&nbsp;<span class="go"><a href="https://github.com/KHOUB-ENG/doc-intel-cli">Repository ↗</a></span>
+          </div>
+        </li>
+
+        <li class="entry">
+          <div class="no">04</div>
+          <div>
+            <div class="head">
+              <h3><a href="https://github.com/KHOUB-ENG/mof-carbon-capture-screening">MOF Carbon Capture Screening</a></h3>
+              <span class="kicker">Data science</span>
+            </div>
+            <p>A computational chemistry project from a research internship (Manchester / Imperial): using Python to screen 690+ metal-organic frameworks in the CRAFTED database for the best carbon-capture candidates and their shared structural traits.</p>
+            <span class="tech">Python · pandas · NumPy · SciPy · Jupyter</span>
+            &nbsp;&nbsp;<span class="go"><a href="https://github.com/KHOUB-ENG/mof-carbon-capture-screening">Repository ↗</a></span>
+          </div>
+        </li>
+
+        <li class="entry">
+          <div class="no">05</div>
+          <div>
+            <div class="head">
+              <h3><a href="https://github.com/KHOUB-ENG/arduino-rc-car">Arduino RC Car</a></h3>
+              <span class="kicker">Embedded</span>
+            </div>
+            <p>A robot car with three control modes — an IR remote, a custom nRF24 wireless joystick, and a pre-programmed self-drive routine. Embedded C++: H-bridge motor control, PWM, differential-drive steering, and 2.4 GHz radio.</p>
+            <span class="tech">Arduino · C++ · nRF24L01</span>
+            &nbsp;&nbsp;<span class="go"><a href="https://github.com/KHOUB-ENG/arduino-rc-car">Repository ↗</a></span>
+          </div>
+        </li>
+
+      </ol>
+    </section>
+  </div>
+
+  <hr class="rule" />
+
+  <div class="wrap">
+    <section class="block" id="skills">
+      <h2 class="label">Skills &amp; tools</h2>
+      <div class="skills-grid">
+        <div>
+          <h4>Languages</h4>
+          <p>Python, C++, Arduino <span class="learn">— learning JavaScript</span></p>
+        </div>
+        <div>
+          <h4>AI &amp; data science</h4>
+          <p>Google Gemini, LLM agents &amp; RAG, pandas, NumPy, SciPy, Jupyter</p>
+        </div>
+        <div>
+          <h4>Hardware &amp; IoT</h4>
+          <p>Arduino, Raspberry Pi, Sony Spresense, nRF24L01</p>
+        </div>
+        <div>
+          <h4>Web &amp; tools</h4>
+          <p>Flask, FastAPI, SQLite, Git, GitHub Actions, pytest</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="colophon">
+  <div class="wrap">
+    <p>
+      Kian Khoubehi — London.
+      <a href="https://github.com/KHOUB-ENG">GitHub</a> · <a href="https://www.linkedin.com/in/kian-khoubehi">LinkedIn</a><br/>
+      Set in Fraunces &amp; Newsreader. Hosted on GitHub Pages. © 2026.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
